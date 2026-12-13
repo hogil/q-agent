@@ -88,15 +88,15 @@ ic.arrow(d, (xs[3] + 120, RY0 + 108), (xs[3] + 120, RY0 + 38), ic.GREEN, 6, 24)
 ic.arrow(d, (xs[3] + 240, RY0 + 38), (xs[3] + 240, RY0 + 108), ic.RED, 6, 24)
 txt(xs[3] + 120, RY0 + 134, "선호", R, ic.GREEN)
 txt(xs[3] + 240, RY0 + 134, "비선호", R, ic.RED)
-txt(xs[3] + CW / 2, RY0 + 206, "DPO", B, ic.BLUE)
-txt(xs[3] + CW / 2, RY0 + 290, "선호 자료\n확보 시", R, DG)
+txt(xs[3] + CW / 2, RY0 + 206, "DPO → GRPO", B, ic.BLUE)
+txt(xs[3] + CW / 2, RY0 + 290, "DPO는 선호\n자료 확보 시", R, DG)
 
 box(xs[4], RY0, RY1, YEL_F, YEL, w=5)
 ic.bars(d, xs[4] + 90, RY0 + 76, 180, 70, [0.35, 0.95, 0.5, 0.62, 0.8], ["#B8B8B8"] * 4 + [ic.BLUE])
 txt(xs[4] + 90 + 4 * 36 + 12, RY0 + 58, "M1", B, ic.BLUE)
 txt(xs[4] + CW / 2, RY0 + 192, "비교", B, YEL)
 txt(xs[4] + CW / 2, RY0 + 240, "B0 · B0' · B1", R)
-txt(xs[4] + CW / 2, RY0 + 288, "B2 · M1", R)
+txt(xs[4] + CW / 2, RY0 + 288, "B2 · M1~M3", R)
 txt(xs[4] + CW / 2, RY0 + 336, "Judge 고정", R, DG)
 
 for i in range(4):
@@ -124,7 +124,7 @@ txt(xs[4] + 60 + 80 + 13, QY0 + 32, "Q1", B, ic.BLUE)
 txt(xs[4] + 212 + 80 + 13, QY0 + 38, "Q1", B, ic.BLUE)
 txt(xs[4] + CW / 2, QY0 + 158, "비교", B, YEL)
 txt(xs[4] + CW / 2, QY0 + 204, "Q0 · Q0+", R)
-txt(xs[4] + CW / 2, QY0 + 248, "Q1 · Q2", R)
+txt(xs[4] + CW / 2, QY0 + 248, "Q1 · Q2 · Q3", R)
 txt(xs[4] + CW / 2, QY0 + 292, "(T) Tool 요약", R, DG)
 txt(xs[4] + CW / 2, QY0 + 336, "(I) 이미지+요약", R, DG)
 
@@ -132,7 +132,7 @@ box(xs[3], QY0, QY1, ic.BLUE_F, ic.BLUE, w=5)
 ic.bars(d, xs[3] + 90, QY0 + 76, 180, 70, [0.35, 0.9, 0.5, 0.75],
         ["#B8B8B8", ic.GREEN, "#B8B8B8", ic.GREEN])
 ic.dashed(d, (xs[3] + 70, QY0 + 102), (xs[3] + 300, QY0 + 102), "#555", 3, 12, 8)
-txt(xs[3] + CW / 2, QY0 + 206, "GRPO", B, ic.BLUE)
+txt(xs[3] + CW / 2, QY0 + 206, "(DPO) → GRPO", B, ic.BLUE)
 txt(xs[3] + CW / 2, QY0 + 290, "여러 답변을\n보상으로 채점", R, DG)
 
 qy = (QY0 + QY1) / 2
@@ -146,7 +146,7 @@ chip((xs[0] + CW + xs[2]) / 2, qy + 54, "같은 보고서 틀")
 NY0 = L2[3] + 18
 NY1 = NY0 + 140
 NM = (NY0 + NY1) / 2
-for x0, x1, text in ((10, 1330, "평가 분할: 사고 단위, 후속 기간 사고로 평가\n파생 메일·보고서·이미지와 반복 사고는 같은 분할 또는 시간 간격"),
+for x0, x1, text in ((10, 1330, "평가 분할: 사고 단위로 나눠 누수 방지\n파생 메일·보고서·이미지와 반복 사고는 같은 분할 또는 시간 간격"),
                      (1370, 2390, "코드 게이트(범위·시점·권한)는 학습 밖\n모든 방식에 같은 조건으로 적용")):
     dash = x0 == 10
     if dash:
